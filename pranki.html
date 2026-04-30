@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Free Money Giveaway</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #0f172a;
+      color: white;
+      padding: 50px;
+    }
+    .box {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 400px;
+      margin: auto;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      width: 80%;
+      border-radius: 8px;
+      border: none;
+    }
+    button {
+      background: #22c55e;
+      color: white;
+      cursor: pointer;
+    }
+    #loading, #countdown, #download {
+      display: none;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box" id="formBox">
+  <h1>💰 Free ₦10,000 Giveaway!</h1>
+  <p id="timer">⏳ Offer ends in: <span id="count">30</span>s</p>
+
+  <input type="text" placeholder="Your name" >
+  <input type="text" placeholder="account number">
+  <input type="text" placeholder="bank name">
+  <input type="number" placeholder="phone number">
+  <a href="https://www.tiktok.com/@gboysdollar" target="_blank ">
+  <button onclick="startPrank()">Submit</button>
+  </a>
+  <div id="loading">⏳ Processing payment...</div>
+  <div id="download">
+    📦 Preparing your package... <br>
+    <button onclick="reveal()">Download Package</button>
+  </div>
+</div>
+
+<script>
+// countdown timer
+let time = 30;
+let countdown = setInterval(() => {
+  time--;
+  document.getElementById("count").innerText = time;
+  if (time <= 0) {
+    clearInterval(countdown);
+    document.getElementById("timer").innerText = "⚠️ Last chance!";
+  }
+}, 1000);
+
+function startPrank() {
+  document.getElementById("loading").style.display = "block";
+
+  setTimeout(() => {
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("download").style.display = "block";
+  }, 3000);
+}
+
+function reveal() {
+  document.body.innerHTML = `
+    <h1>😂 GOT YOU!</h1>
+    <p>No ₦500,000 here... just vibes 😎</p>
+  `;
+}
+</script>
+
+</body>
+</html>
